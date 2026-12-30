@@ -13,6 +13,22 @@ bun run dev
 ```
 
 Open http://localhost:3000/ with your browser to see the result.
+
+## Past conversations
+
+The platform keeps every agent run, and `GET /api/runs` and `GET /api/runs/:id`
+(also mounted without `/api`) give a person their own: `@timbal-ai/timbal-react`
+lists them with `useConversations` and reopens one with `useConversation`, so a UI
+on this blueprint has its history with no code of its own.
+
+- `roots=true` gives one row per conversation, `group_id` every turn of one,
+  `workforce_id` one component's (its id, manifest id or name) and `page_token`
+  the next page.
+- Both routes hold to the caller's `user_id`. A project's admins can read every
+  run on the platform; here they read theirs like anybody else.
+- With sign-in off every visitor is the same service identity, so there is no
+  "mine" to give: the routes answer 403 `SIGN_IN_REQUIRED`.
+
 ## Native browser voice
 
 This blueprint pins `@timbal-ai/timbal-sdk` **0.18.0** and ships

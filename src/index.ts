@@ -14,6 +14,7 @@ import { healthcheckRoutes } from "./routes/healthcheck";
 import { sessionRoutes } from "./routes/session";
 import { workforceRoutes } from "./routes/workforce";
 import { fileRoutes } from "./routes/files";
+import { runRoutes } from "./routes/runs";
 
 const DOCS_PAGE_PATH = join(import.meta.dir, "pages", "docs.html");
 
@@ -35,6 +36,7 @@ const coreApp = new Elysia()
           { name: "Session", description: "Current user session" },
           { name: "Workforce", description: "Workforce component endpoints" },
           { name: "Files", description: "File upload for chat attachments" },
+          { name: "Conversations", description: "The signed-in user's past conversations with the agents" },
         ],
         components: {
           securitySchemes: {
@@ -77,7 +79,8 @@ const coreApp = new Elysia()
   .use(healthcheckRoutes)
   .use(sessionRoutes)
   .use(workforceRoutes)
-  .use(fileRoutes);
+  .use(fileRoutes)
+  .use(runRoutes);
 
 const app = new Elysia()
   .use(cors())
